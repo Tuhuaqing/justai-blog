@@ -60,6 +60,10 @@ GIS（Geographic Information System，地理信息系统）是一套用来采集
 - **矢量数据（Vector）**：用坐标串描述几何形状。点是 `(x, y)`，线是一串有序的点，面是一圈闭合的线。优点是精确、紧凑、适合做拓扑和属性关联，适合表达道路、边界、建筑轮廓这类对象。
 - **栅格数据（Raster）**：把空间切成规则网格，每个格子存一个值，比如高程、温度、遥感影像像素。优点是适合连续变化的场数据，代价是数据量大、边界精度取决于分辨率。
 
+![矢量与栅格：两种表达地理世界的方式]({{ site.baseurl }}/assets/images/2026-12-15-gis-vector-raster.svg)
+
+*图 1：矢量用点/线/面描述对象，栅格用规则网格存储每个格子的值。*
+
 空间数据库（尤其是 PostGIS 和 Oracle Spatial）可以同时管理矢量与栅格，但大多数业务系统里，用得最多的是矢量数据。下文讨论的也主要是矢量。
 
 ### 2.2 几何模型：点、线、面
@@ -125,6 +129,10 @@ OGC（Open Geospatial Consortium）的 **Simple Features** 标准定义了最常
 - 维度信息（二维/三维/是否带 M）；
 - 坐标串的二进制编码。
 
+![一个几何值在数据库里的样子]({{ site.baseurl }}/assets/images/2026-12-15-gis-geometry-storage.svg)
+
+*图 2：WKT/GeoJSON 是输入输出表示，真正落盘的是二进制几何结构，并附带 SRID 等元数据。*
+
 编码格式可以理解为 WKB 的变体（PostGIS 使用 EWKB，MySQL 使用自己的内部几何格式，Oracle 使用 `SDO_GEOMETRY` 对象）。相比把 WKT/GeoJSON 存成文本，二进制格式更紧凑，并且数据库可以针对类型和坐标系做校验、直接调用计算引擎。
 
 在 PostgreSQL 里，列的 typmod 可以同时约束类型和 SRID：
@@ -165,6 +173,10 @@ B+ 树适合一维有序数据。你把所有点按 x 坐标排好，查询 `x B
 
 这就是空间查询经典的 **filter & refine（过滤-精化）** 两阶段：先靠 MBR 索引快速筛掉绝大多数对象，再用真正的几何谓词（例如多边形是否真的相交）判断。由于 MBR 只是近似框，索引扫出的候选里可能有“假阳性”（两个对象的 MBR 相交，但实际形状不相交），精化阶段会把它们剔除。
 
+![R 树：用外接矩形给二维空间建索引]({{ site.baseurl }}/assets/images/2026-12-15-gis-rtree-mbr.svg)
+
+*图 3：R 树按 MBR 组织节点；查询窗口 Q 与节点 A 的 MBR 相交，整棵子树进入候选，与 B 不相交则直接剪枝。P2 的 MBR 与 Q 相交但真实形状不相交，是假阳性。*
+
 常见的空间索引实现：
 
 - **R 树**：MySQL（InnoDB/MyISAM 的 `SPATIAL INDEX`）、PostGIS 的 GiST 索引、Oracle 的 R-tree 空间索引都属于这个家族；
@@ -183,6 +195,10 @@ B+ 树适合一维有序数据。你把所有点按 x 坐标排好，查询 `x B
 2. **索引扫描**：如果能用空间索引，数据库根据查询几何的外接矩形，在 R 树中查找可能相交的叶子节点，得到候选集合；
 3. **精确过滤**：对候选对象执行精确几何计算，判断是否真的满足距离/相交条件；
 4. **排序与返回**：按距离排序、分页，返回结果。
+
+![一次空间查询的执行过程：先过滤，再精化]({{ site.baseurl }}/assets/images/2026-12-15-gis-spatial-query-pipeline.svg)
+
+*图 4：空间查询的标准执行路径。索引扫描只产出候选，精确几何计算负责最终判定；把 `ST_Distance` 直接放进 WHERE 条件通常无法利用索引。*
 
 这里有两个实践上的关键点：
 
@@ -250,7 +266,7 @@ PostgreSQL 本身早就有一些基础几何类型（`point`、`box`、`path`、
 PostGIS 是 OSGeo 社区维护的开源空间数据库扩展，使用 `CREATE EXTENSION postgis;` 即可在 PostgreSQL 上启用。它提供：
 
 - `geometry`（平面几何）与 `geography`（椭球地理）两种核心类型；
-- 基于 OGC Simple Features 的完整空间函数体系，以及 `ST_Relation` 系列拓扑谓词；
+- 基于 OGC Simple Features 的完整空间函数体系，以及 `ST_Relate` 系列拓扑谓词；
 - 坐标转换（基于 PROJ）、几何编辑与简化、缓冲区、叠加分析、空间聚合与聚类；
 - 栅格数据（`postgis_raster`）、拓扑（`postgis_topology`）、3D 几何等扩展模块；
 - 与 QGIS、GeoServer、GDAL/OGR、pgRouting、Mapbox 生态的良好集成，`ST_AsMVT` 可以直接生成前端地图使用的矢量瓦片。

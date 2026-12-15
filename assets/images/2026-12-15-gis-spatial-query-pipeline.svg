@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a94a6"/>
+  </marker>
+  <marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#2f6fed"/>
+  </marker>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1f2a44" flood-opacity="0.08"/>
+  </filter>
+</defs>
+<rect width="1200" height="700" fill="#ffffff"/>
+<text x="40" y="52" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="27" font-weight="700" fill="#1f2a44">一次空间查询的执行过程：先过滤，再精化</text>
+<text x="40" y="82" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="16" fill="#5f6b7e">索引只负责快速缩小候选集，最终是否满足条件由精确几何计算决定</text>
+<rect x="40" y="160" width="165" height="150" rx="12" fill="#fff" stroke="#2f6fed" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="40" y="160" width="165" height="38" rx="12" fill="#e8f0fe"/>
+<rect x="40" y="186" width="165" height="12" fill="#e8f0fe"/>
+<text x="122.5" y="185" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" font-weight="700" fill="#2f6fed">① SQL 查询</text>
+<text x="122.5" y="230" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#2b3445">ST_DWithin(loc, @q, 5000)</text><text x="122.5" y="254" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#2b3445">或 ST_Within(loc, 矩形)</text><line x1="208" y1="235.0" x2="225" y2="235.0" stroke="#8a94a6" stroke-width="2.4" marker-end="url(#arrow)"/><rect x="228" y="160" width="165" height="150" rx="12" fill="#fff" stroke="#1f2a44" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="228" y="160" width="165" height="38" rx="12" fill="#f5f7fa"/>
+<rect x="228" y="186" width="165" height="12" fill="#f5f7fa"/>
+<text x="310.5" y="185" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" font-weight="700" fill="#1f2a44">② 解析与优化</text>
+<text x="310.5" y="230" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#2b3445">优化器判断：能否</text><text x="310.5" y="254" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#2b3445">利用空间索引</text><line x1="396" y1="235.0" x2="413" y2="235.0" stroke="#8a94a6" stroke-width="2.4" marker-end="url(#arrow)"/><rect x="416" y="160" width="165" height="150" rx="12" fill="#fff" stroke="#2e9e6b" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="416" y="160" width="165" height="38" rx="12" fill="#e6f6ee"/>
+<rect x="416" y="186" width="165" height="12" fill="#e6f6ee"/>
+<text x="498.5" y="185" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" font-weight="700" fill="#2e9e6b">③ 索引扫描</text>
+<text x="498.5" y="230" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#2b3445">R 树按查询范围遍历</text><text x="498.5" y="254" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#2b3445">只访问相交的 MBR 分支</text><line x1="584" y1="235.0" x2="601" y2="235.0" stroke="#8a94a6" stroke-width="2.4" marker-end="url(#arrow)"/><rect x="604" y="160" width="165" height="150" rx="12" fill="#fff" stroke="#e8892c" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="604" y="160" width="165" height="38" rx="12" fill="#fdf1e3"/>
+<rect x="604" y="186" width="165" height="12" fill="#fdf1e3"/>
+<text x="686.5" y="185" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" font-weight="700" fill="#e8892c">④ 候选集合</text>
+<text x="686.5" y="230" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#2b3445">少量候选对象</text><text x="686.5" y="254" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#2b3445">可能包含假阳性</text><line x1="772" y1="235.0" x2="789" y2="235.0" stroke="#8a94a6" stroke-width="2.4" marker-end="url(#arrow)"/><rect x="792" y="160" width="165" height="150" rx="12" fill="#fff" stroke="#2f6fed" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="792" y="160" width="165" height="38" rx="12" fill="#e8f0fe"/>
+<rect x="792" y="186" width="165" height="12" fill="#e8f0fe"/>
+<text x="874.5" y="185" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" font-weight="700" fill="#2f6fed">⑤ 精确几何计算</text>
+<text x="874.5" y="230" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#2b3445">对候选执行 refine：</text><text x="874.5" y="254" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#2b3445">真实距离 / 相交判断</text><line x1="960" y1="235.0" x2="977" y2="235.0" stroke="#8a94a6" stroke-width="2.4" marker-end="url(#arrow)"/><rect x="980" y="160" width="165" height="150" rx="12" fill="#fff" stroke="#1f2a44" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="980" y="160" width="165" height="38" rx="12" fill="#f5f7fa"/>
+<rect x="980" y="186" width="165" height="12" fill="#f5f7fa"/>
+<text x="1062.5" y="185" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" font-weight="700" fill="#1f2a44">⑥ 排序与返回</text>
+<text x="1062.5" y="230" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#2b3445">按距离排序、分页</text><text x="1062.5" y="254" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#2b3445">返回最终结果</text><rect x="40" y="370" width="1120" height="120" rx="12" fill="#fdeeee" stroke="#d64545" stroke-dasharray="7 5"/>
+<text x="64" y="402" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="16" font-weight="700" fill="#d64545">反例：把距离函数直接放在 WHERE 条件里</text>
+<text x="64" y="432" font-family="'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace" font-size="15" fill="#2b3445">WHERE ST_Distance(loc, @q) &lt; 5000</text>
+<text x="64" y="462" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" fill="#2b3445">→ 优化器无法把它改写成索引范围条件 → 全表扫描 → 候选 = 全表 → 再逐个 refine，数据量大时非常慢</text>
+<rect x="40" y="520" width="1120" height="120" rx="12" fill="#e6f6ee" stroke="#2e9e6b"/>
+<text x="64" y="552" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="16" font-weight="700" fill="#2e9e6b">正确姿势</text>
+<text x="64" y="582" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" fill="#2b3445">PostGIS：先用 ST_DWithin(geom, q, 5000) 触发 GiST 索引，再用 &lt;-&gt; 排序取最近 K 条</text>
+<text x="64" y="610" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" fill="#2b3445">MySQL 8.0：先用 ST_Within / MBRContains 用矩形范围走 SPATIAL INDEX，再对候选算 ST_Distance</text>
+</svg>

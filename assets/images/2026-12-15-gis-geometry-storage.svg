@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a94a6"/>
+  </marker>
+  <marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#2f6fed"/>
+  </marker>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1f2a44" flood-opacity="0.08"/>
+  </filter>
+</defs>
+<rect width="1200" height="720" fill="#ffffff"/>
+<text x="40" y="52" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="27" font-weight="700" fill="#1f2a44">一个几何值在数据库里的样子</text>
+<text x="40" y="82" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="16" fill="#5f6b7e">WKT 只是人类可读的输入输出表示；真正落盘的是二进制结构</text>
+<rect x="40" y="112" width="1120" height="150" rx="12" fill="#fff" stroke="#d5dbe6" filter="url(#shadow)"/>
+<text x="64" y="142" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="17" font-weight="700" fill="#2b3445">表：poi</text>
+<text x="64" y="164" font-family="'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace" font-size="13" fill="#5f6b7e">id BIGINT | name VARCHAR | location POINT NOT NULL SRID 4326</text>
+<line x1="64" y1="178" x2="1136" y2="178" stroke="#d5dbe6"/>
+<text x="80" y="205" font-family="'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace" font-size="15" fill="#2b3445">1</text>
+<text x="200" y="205" font-family="'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace" font-size="15" fill="#2b3445">天安门</text>
+<rect x="600" y="186" width="210" height="34" rx="6" fill="#e8f0fe" stroke="#2f6fed"/>
+<text x="705" y="209" text-anchor="middle" font-family="'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace" font-size="14" fill="#2f6fed">GEOMETRY 二进制值</text>
+<text x="840" y="208" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="14" fill="#5f6b7e">← 不是文本字符串</text>
+<text x="80" y="242" font-family="'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace" font-size="13" fill="#5f6b7e">行数据：id + name + 几何列（内部格式）</text>
+<rect x="40" y="300" width="300" height="150" rx="12" fill="#fdf1e3" stroke="#e8892c"/>
+<text x="60" y="334" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="17" font-weight="700" fill="#2b3445">① 输入：WKT / GeoJSON</text>
+<text x="60" y="370" font-family="'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace" font-size="15" fill="#2b3445">ST_GeomFromText(</text>
+<text x="60" y="394" font-family="'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace" font-size="15" fill="#2b3445">  'POINT(39.9087 116.3975)',</text>
+<text x="60" y="418" font-family="'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace" font-size="15" fill="#2b3445">  4326)</text>
+<text x="60" y="440" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#5f6b7e">解析 + 校验 + 赋予 SRID</text>
+<line x1="340" y1="375" x2="420" y2="375" stroke="#2f6fed" stroke-width="2.5" marker-end="url(#arrowB)"/><rect x="420" y="290" width="470" height="260" rx="12" fill="#fff" stroke="#2f6fed" filter="url(#shadow)"/>
+<text x="442" y="322" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="17" font-weight="700" fill="#2b3445">② 落盘：二进制几何（WKB 结构）</text>
+<rect x="442" y="345" width="230" height="40" rx="7" fill="#e8f0fe" stroke="#2f6fed"/>
+<text x="456" y="363" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="14" fill="#2b3445">字节序</text>
+<text x="456" y="379" font-family="'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace" font-size="12.5" fill="#2f6fed">01</text>
+<text x="684" y="371" text-anchor="end" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#5f6b7e">1 字节</text>
+<rect x="442" y="391" width="230" height="40" rx="7" fill="#e6f6ee" stroke="#2e9e6b"/>
+<text x="456" y="409" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="14" fill="#2b3445">几何类型</text>
+<text x="456" y="425" font-family="'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace" font-size="12.5" fill="#2e9e6b">00000001</text>
+<text x="684" y="417" text-anchor="end" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#5f6b7e">4 字节</text>
+<rect x="442" y="437" width="230" height="40" rx="7" fill="#fdf1e3" stroke="#e8892c"/>
+<text x="456" y="455" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="14" fill="#2b3445">坐标 X / 第一轴</text>
+<text x="456" y="471" font-family="'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace" font-size="12.5" fill="#e8892c">IEEE-754 double</text>
+<text x="684" y="463" text-anchor="end" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#5f6b7e">8 字节</text>
+<rect x="442" y="483" width="230" height="40" rx="7" fill="#fdf1e3" stroke="#e8892c"/>
+<text x="456" y="501" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="14" fill="#2b3445">坐标 Y / 第二轴</text>
+<text x="456" y="517" font-family="'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace" font-size="12.5" fill="#e8892c">IEEE-754 double</text>
+<text x="684" y="509" text-anchor="end" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#5f6b7e">8 字节</text>
+<text x="442" y="538" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#5f6b7e">POINT 的 WKB 共 21 字节（1+4+8+8）</text><rect x="910" y="290" width="250" height="150" rx="12" fill="#f5f7fa" stroke="#d5dbe6"/>
+<text x="930" y="322" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="17" font-weight="700" fill="#2b3445">③ 元数据</text>
+<text x="930" y="356" font-family="'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace" font-size="14" fill="#2b3445">SRID = 4326</text>
+<text x="930" y="384" font-family="'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace" font-size="14" fill="#2b3445">type = Point</text>
+<text x="930" y="412" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13" fill="#5f6b7e">列约束 / EWKB 中可内嵌</text>
+<line x1="890" y1="365" x2="908" y2="365" stroke="#8a94a6" stroke-dasharray="4 4"/><rect x="40" y="580" width="1120" height="105" rx="12" fill="#f5f7fa" stroke="#d5dbe6"/>
+<text x="64" y="612" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="16" font-weight="700" fill="#2b3445">为什么不用 TEXT 存？</text>
+<text x="64" y="640" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" fill="#2b3445">• 文本要反复解析，无法直接做空间运算；二进制紧凑，可直接参与计算与索引</text>
+<text x="64" y="668" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="15" fill="#2b3445">• 数据库可校验类型与 SRID（如 SRID 4326 只能存 4326 的几何），并在查询时直接调度空间引擎</text>
+</svg>
