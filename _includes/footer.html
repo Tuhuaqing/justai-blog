@@ -24,16 +24,14 @@
           <li class="list-inline-item">
             <a href="legal">{{ footer.legal }}</a>
           </li>
+          {% if footer.icp %}
+          <li class="list-inline-item">
+            <a href="{{ footer.icpurl | default: 'https://beian.miit.gov.cn/' }}" target="_blank" rel="noopener noreferrer">{{ footer.icp }}</a>
+          </li>
+          {% endif %}
         </ul>
       </div>
     </div>
-    {% if footer.icp %}
-    <div class="row">
-      <div class="col-12 text-center">
-        <a class="icp-record" href="{{ footer.icpurl | default: 'https://beian.miit.gov.cn/' }}" target="_blank" rel="noopener noreferrer">{{ footer.icp }}</a>
-      </div>
-    </div>
-    {% endif %}
   </div>
 </footer>
 <!-- End Footer -->
