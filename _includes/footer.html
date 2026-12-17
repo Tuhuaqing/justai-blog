@@ -1,0 +1,39 @@
+<!-- Footer -->
+<footer class="footer" id="footer" style="background-color: white">
+  <div class="container">
+    {% assign footer = site.data.sitetext[site.locale].footer %}
+    <div class="row align-items-center">
+      <div class="col-md-4">
+        <span class="copyright">Copyright &copy; {{ site.title }} {{ 'now' | date: "%Y" }}</span>
+      </div>
+      <!-- Social Media -->
+      <div class="col-md-4">
+        <ul class="list-inline social-buttons">
+          {% for link in footer.social %}
+          <li class="list-inline-item">
+            <a href="{{ link.url }}">
+              <i class="{{ link.icon }}"></i>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <!-- Legal -->
+      <div class="col-md-4">
+        <ul class="list-inline quicklinks">
+          <li class="list-inline-item">
+            <a href="legal">{{ footer.legal }}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    {% if footer.icp %}
+    <div class="row">
+      <div class="col-12 text-center">
+        <a class="icp-record" href="{{ footer.icpurl | default: 'https://beian.miit.gov.cn/' }}" target="_blank" rel="noopener noreferrer">{{ footer.icp }}</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</footer>
+<!-- End Footer -->

@@ -9,6 +9,18 @@ ul.social-buttons li a {
   font-size: 16px;
 }
 
+.footer .icp-record {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: #6c757d;
+}
+
+.footer .icp-record:hover {
+  color: #212529;
+  text-decoration: underline;
+}
+
 /* ---------- 文章代码块与 Rouge 语法高亮（GitHub 风格浅色主题） ---------- */
 .highlight {
   background: #f6f8fa;

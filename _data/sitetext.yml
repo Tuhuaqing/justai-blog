@@ -6,6 +6,7 @@ zh-CN:
     buttonlink: "#posts"
   footer:
     legal: "说明与隐私"
+    icp: "鄂ICP备2023006207号-2"
     social:
       - url: "https://github.com/Tuhuaqing"
         icon: "fab fa-github"
