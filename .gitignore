@@ -20,6 +20,7 @@ vendor/
 *secret*
 
 # ===== 编辑器 / 操作系统 =====
+.zcode/
 .vscode/
 .idea/
 .DS_Store
