@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="favicon-title favicon-desc">
+  <title id="favicon-title">Just Tu</title>
+  <desc id="favicon-desc">深蓝圆角方块上的黄色艺术字母 J</desc>
+  <!-- 浏览器标签页图标：深色底延续站点头像的配色，字母用纯路径绘制，不依赖系统字体 -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b3245"/>
+      <stop offset="1" stop-color="#161a26"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFEA3A"/>
+      <stop offset="1" stop-color="#FFC300"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
+  <path d="M91 32V68C91 87 80 98 64 98C51 98 41 91 36 79" fill="none" stroke="url(#ink)" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
